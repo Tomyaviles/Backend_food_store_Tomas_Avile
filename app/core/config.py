@@ -7,8 +7,8 @@ from pydantic_settings import BaseSettings
 class Settings(BaseSettings):
 
     postgres_user: str= "postgres"
-    postgres_password: str
-    postgres_db: str = "tpi_foodstore"
+    postgres_password: str = "Tomato7810"
+    postgres_db: str = "food_store_tpi"
     postgres_host: str= "localhost"
     postgres_port: int = 5432
 
@@ -24,13 +24,14 @@ class Settings(BaseSettings):
 
 
         return (
-            f"postgres://{self.postgres_user}:{self.postgres_password}"
+            f"postgresql://{self.postgres_user}:{self.postgres_password}"
             f"@{self.postgres_host}:{self.postgres_port}/{self.postgres_db}"
         )
 
     SECRET_KEY: str = Field(min_length=32)
     ALGORITHM: str= "HS256"
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 30
+    FRONTEND_ORIGIN: str = "http://localhost:5173"
 
     model_config = {
         "env_file": ".env",

@@ -17,7 +17,7 @@ from app.core.config import settings
 
 
 
-pdw_context = CryptContext(schemas=["bcrypt"], deprecated="auto")
+pdw_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
 
 
 def hash_password(plain: str) -> str:
@@ -67,7 +67,7 @@ def create_access_token(data: dict, expires_delta: timedelta | None = None) -> s
     # - usa un valor custom si viene
     # - sino usa config global
     expire = datetime.now(timezone.utc) + (
-        expires_delta or timedelta(minutes=settings.ACCES_TOKEN_EXPIRE_MINUTES)
+        expires_delta or timedelta(minutes=settings.ACCESS_TOKEN_EXPIRE_MINUTES)
     )
 
 
@@ -114,13 +114,14 @@ def decode_access_token(token: str)-> dict | None:
 
         payload = jwt.decode(
             token,
-            settings.SECRET_KEY
+            settings.SECRET_KEY,
             algorithms=[settings.ALGORITHM]
         )
 
         # Rechaza tokens que no sean de acceso
         if payload.get("type") != "access":
             return None
+        return payload
 
     except JWTError:
         # CUalquier problema (firma, expiracion, formato, etc)
